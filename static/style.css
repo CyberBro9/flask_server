@@ -4,12 +4,12 @@ body {
     inset: 2px;
 }
 .body {
-    display: grid;
+    display: block;
     gap: 0.5em;
-    place-items: center;
 }
 .login_form {
     display: grid;
+    align-items: top;
     gap: 0.5em;
     place-items: center
 }
@@ -25,7 +25,7 @@ body {
     align-items: center;
     justify-content: space-between
 }
-.link_button {
+.link-button {
     background-color: rgb(64, 136, 198);
     border-radius: 12px;
     display: flex;
@@ -49,8 +49,12 @@ body {
 }
 .dashboard {
     display: block;
-    align-items: center;
-    justify-items: end;
+    justify-self: center;
+}
+.notes {
+    display: grid;
+    justify-items: center;
+    justify-self: left;
 }
 nav {
     width: 15em;
