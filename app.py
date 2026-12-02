@@ -42,8 +42,8 @@ def register(username, password):
     if error is None:
         try:
             data.execute(
-                "INSERT INTO user (username, password) VALUES (?, ?)",
-                (username, generate_password_hash(password)),
+                "INSERT INTO user (username, password, note) VALUES (?, ?, ?)",
+                (username, generate_password_hash(password), ""),
             )
             data.commit()
         except data.IntegrityError:
@@ -85,13 +85,32 @@ def register_request():
     return render_template("login.html")
 
 
-@app.route("/home")
+@app.route("/home", methods=("GET", "POST"))
 def open_home():
-    if session and "user_id" in session:
-        return render_template("home.html")
+    if request.method == "GET":
+        if session and "user_id" in session:
+            return render_template("home.html")
+    else:
+        if session and "user_id" in session:
+            data = db.get_db()
+
+            try:
+                data.execute(
+                    'SELECT (note) FROM user WHERE id = ?', (session["user_id"])
+                ).fetchone()
+            except data.OperationalError:
+                data.execute("ALTER TABLE user ADD note TEXT NOT NULL")
+                data.commit()
+
+            data.execute("UPDATE user SET (note) = (?) WHERE id = (?)",
+                                (request.form["note"], session["user_id"]),
+                        )
+            data.commit()
+
+            return render_template("home.html")
 
     return redirect("/login")
-
+                        
 
 @app.context_processor
 def set_user_data():

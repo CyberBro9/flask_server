@@ -4,10 +4,11 @@
 {% block title %}Home{% endblock %}
 {% block body %}
     <div style="display: flex; justify-content: space-evenly;">
-        <div class="notes">
-            <label for="notes">Notes</label>
-            <textarea id="notes" rows="10" placeholder="Write text here..."></textarea>
-        </div>
+        <form id="note" class="notes" action="" method="post">
+            <label for="note">Notes</label>
+            <textarea rows="10" name="note" id="note" placeholder="Write text here..."></textarea>
+            <button class="link-button" type="submit">Save</button>
+        </form>
         <div class="dashboard">
             <h1>Welcome, {{username}}.</h1>
             <div class="button-list">
